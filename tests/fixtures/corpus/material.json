@@ -1,0 +1,27 @@
+{
+  "doi": "10.5555/jdla.2024.0117",
+  "title": "跨栏注意力机制用于双栏 PDF 的阅读顺序恢复",
+  "note": "汇总索引：段落正文与 primary/secondary 两个正文文件重复，仅用于目录索引",
+  "materials": [
+    {
+      "source_id": "P-A1",
+      "file": "primary-material.json",
+      "title": "跨栏注意力机制用于双栏 PDF 的阅读顺序恢复"
+    },
+    {
+      "source_id": "P-B2",
+      "file": "secondary-material.json",
+      "title": "版面理解基准：多栏文档阅读顺序的系统评测"
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "本文方法在三栏版面 PDF 上的阅读顺序恢复准确率达到 92.4%，显著优于按坐标排序的基线。"
+    },
+    {
+      "id": "Q2",
+      "text": "跨栏注意力机制在双栏版面上的准确率达到 88.1%，低于基于图神经网络的方案。"
+    }
+  ]
+}
