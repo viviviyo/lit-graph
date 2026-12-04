@@ -377,18 +377,26 @@ def run(indir: Path, outdir: Path, workdir: Path, merge_with: str | None = None,
         "uncertainty": "uncertainty", "limitations": "uncertainty",
         "papers": "papers", "materials": "papers", "corpus": "papers",
         "status": "status", "case_id": "case_id",
+        "summary": "graph", "overview": "graph", "artifacts": "artifacts",
+        "files": "artifacts", "graph_files": "artifacts",
+        "node": "nodes", "edge": "edges", "relation": "edges",
+        "uncertainty_notes": "uncertainty", "limits": "uncertainty",
     }
     contract = case.get("output_contract") or {}
     if isinstance(contract, list):
         contract = {str(k): "" for k in contract}
     missing = []
     for k in contract:
-        src = alias.get(str(k).lower())
+        key = str(k)
+        src = alias.get(key.lower())
+        if src is None and key in res:
+            # 契约字段名与结果字段同名时直接用：原来会把它置成 null，等于把自己算出来的结果抹掉
+            src = key
         if src and res.get(src) is not None:
-            res[k] = res[src]
+            res[key] = res[src]
         else:
-            res[k] = None
-            missing.append(str(k))
+            res[key] = None
+            missing.append(key)
     if missing:
         uncertain.append("output_contract 字段未能自动填充：" + "、".join(missing))
     res["case_id"] = case_id

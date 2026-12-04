@@ -338,6 +338,27 @@ def test_limits():
         chk("示例" in sk, "示例输出标明为示例")
 
 
+
+def test_contract_alias():
+    """契约字段名与结果字段同名（或写成复数）时，不许把已经算出来的结果置成 null。"""
+    import shutil
+    with tempfile.TemporaryDirectory() as td:
+        case = Path(td) / "case"
+        shutil.copytree(FIX, case)
+        (case / "case.json").write_text(
+            json.dumps({"case_id": "alias-1",
+                        "output_contract": ["summary", "graph_files", "nodes", "edges"]},
+                       ensure_ascii=False), encoding="utf-8")
+        out = Path(td) / "out"
+        res = R.run(case, out, Path(td) / "work")
+        chk(res.get("summary") is not None, "同名契约字段 summary 没被置空")
+        chk(res.get("graph_files") is not None, "契约字段 graph_files 落到了 artifacts")
+        chk(res.get("nodes") is not None and res.get("edges") is not None,
+            "契约字段 nodes/edges 有值")
+        chk(not any("未能自动填充" in u for u in res.get("uncertainty", [])),
+            "不再报「契约字段未能自动填充」", str(res.get("uncertainty"))[:80])
+
+
 def main() -> int:
     print("== 材料层 ==")
     test_material()
@@ -353,6 +374,8 @@ def main() -> int:
     test_graph()
     print("== 交付层 ==")
     test_delivery()
+    print("== 契约字段 ==")
+    test_contract_alias()
     print("== 资源限制 ==")
     test_limits()
 
