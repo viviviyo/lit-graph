@@ -1,0 +1,28 @@
+{
+  "corpus_version": "1.0",
+  "doi": "10.5555/jdla.2024.0117",
+  "title": "跨栏注意力机制用于双栏 PDF 的阅读顺序恢复",
+  "note": "根级 DOI/title/authors 属于第一篇，不得套到第二篇",
+  "papers": [
+    {
+      "source_id": "P-A1",
+      "role": "primary",
+      "file": "primary-material.json",
+      "doi": "10.5555/jdla.2024.0117",
+      "title": "跨栏注意力机制用于双栏 PDF 的阅读顺序恢复",
+      "authors": ["赵一鸣", "钱学敏"],
+      "license": "CC-BY-4.0",
+      "sha256": ""
+    },
+    {
+      "source_id": "P-B2",
+      "role": "secondary",
+      "file": "secondary-material.json",
+      "doi": "10.9999/layoutbench.2023.0042",
+      "title": "版面理解基准：多栏文档阅读顺序的系统评测",
+      "authors": ["孙立", "李慧"],
+      "license": "CC-BY-4.0",
+      "sha256": ""
+    }
+  ]
+}
