@@ -1,0 +1,13 @@
+{
+  "case_id": "case-lit-graph-001",
+  "task": "两篇独立论文 → 带证据的知识图谱；至少 3 个真实查询",
+  "output_contract": [
+    "graph",
+    "nodes",
+    "edges",
+    "queries",
+    "alignment",
+    "evidence",
+    "uncertainty"
+  ]
+}
