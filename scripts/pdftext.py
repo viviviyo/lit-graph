@@ -187,7 +187,7 @@ def sentence_stream(path: Path) -> tuple[list[dict], dict, list[str]]:
             "n_sentences": len(out)}
     if len(secs) <= 1:
         warnings.append("未识别出章节标题，全部内容归入「前置」一节；"
-                        "断言的位置锚点只剩页码与句序。")
+                        "定位只能靠段落序号与句序。")
     return out, info, warnings
 
 
